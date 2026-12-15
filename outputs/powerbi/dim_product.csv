@@ -1,0 +1,4 @@
+product_id,product_name,size_gb,monthly_change_pct,monthly_growth_pct,refreshes_per_month
+P-HOTEL,Hotel rates & availability,800,0.3,0.02,720
+P-FLIGHT,Flight search demand,2500,0.15,0.03,30
+P-POS,Point-of-sale transactions,6000,0.08,0.01,4

@@ -1,0 +1,19 @@
+month_index,customer_id,customer_name,product_id,product_name,consumer_cloud,consumer_region,route,method,customers_on_replica,size_tb,replica_storage_usd,transfer_usd,replication_compute_usd,initial_load_amortised_usd,replica_cost_usd,cost_per_customer_usd,file_delivery_cost_usd,monthly_fee_usd,margin_usd,margin_pct,consumer_query_credits
+1,C001,Northwind Travel,P-HOTEL,Hotel rates & availability,AWS,eu-west-1,same_region,Same-region share (zero copy),3,0.7812,0.0,0.0,0.0,0.0,0.0,0.0,109.38,400,400.0,1.0,40
+1,C002,Contoso Hotels,P-HOTEL,Hotel rates & availability,AWS,eu-west-1,same_region,Same-region share (zero copy),3,0.7812,0.0,0.0,0.0,0.0,0.0,0.0,109.38,400,400.0,1.0,25
+1,C003,Fabrikam Air,P-FLIGHT,Flight search demand,AWS,eu-west-1,same_region,Same-region share (zero copy),1,2.4414,0.0,0.0,0.0,0.0,0.0,0.0,308.84,900,900.0,1.0,120
+1,C004,Tailspin Tours,P-HOTEL,Hotel rates & availability,AWS,us-east-1,cross_region_same_cloud,Cross-region replication,2,0.7812,8.98,2.34,54.35,0.75,132.86,66.43,109.38,400,333.57,0.8339,30
+1,C005,Wide World Importers,P-POS,Point-of-sale transactions,AWS,us-east-1,cross_region_same_cloud,Cross-region replication,1,5.8594,134.77,9.38,2.01,11.23,157.38,157.38,704.3,1500,1342.62,0.8951,200
+1,C006,Adventure Works,P-FLIGHT,Flight search demand,AWS,us-east-1,cross_region_same_cloud,Cross-region replication,1,2.4414,56.15,7.32,5.6,4.68,73.75,73.75,308.84,900,826.25,0.9181,90
+1,C007,Litware Analytics,P-FLIGHT,Flight search demand,Azure,westeurope,cross_cloud,Cross-cloud replication,1,2.4414,56.15,32.96,5.6,18.92,113.63,113.63,308.84,900,786.37,0.8737,80
+1,C008,Proseware Retail,P-POS,Point-of-sale transactions,Azure,westeurope,cross_cloud,Cross-cloud replication,1,5.8594,134.77,42.19,2.01,45.41,224.37,224.37,704.3,1500,1275.63,0.8504,150
+1,C009,Woodgrove Bank,P-POS,Point-of-sale transactions,Azure,eastus2,cross_cloud,Cross-cloud replication,1,5.8594,134.77,42.19,2.01,45.41,224.37,224.37,704.3,1500,1275.63,0.8504,300
+1,C010,Alpine Ski House,P-HOTEL,Hotel rates & availability,GCP,europe-west4,cross_cloud,Cross-cloud replication,1,0.7812,17.97,21.09,108.7,6.05,153.82,153.82,109.38,400,246.18,0.6154,20
+1,C011,Blue Yonder Airlines,P-FLIGHT,Flight search demand,GCP,europe-west4,cross_cloud,Cross-cloud replication,1,2.4414,56.15,32.96,5.6,18.92,113.63,113.63,308.84,900,786.37,0.8737,110
+1,C012,Coho Vineyard,P-HOTEL,Hotel rates & availability,AWS,eu-west-1,same_region,Same-region share (zero copy),3,0.7812,0.0,0.0,0.0,0.0,0.0,0.0,109.38,300,300.0,1.0,15
+1,C013,Margie's Travel,P-HOTEL,Hotel rates & availability,AWS,us-east-1,cross_region_same_cloud,Cross-region replication,2,0.7812,8.98,2.34,54.35,0.75,132.86,66.43,109.38,400,333.57,0.8339,35
+1,C014,Trey Research,P-POS,Point-of-sale transactions,AWS,eu-west-1,same_region,Same-region share (zero copy),2,5.8594,0.0,0.0,0.0,0.0,0.0,0.0,704.3,1500,1500.0,1.0,180
+1,C015,Lucerne Publishing,P-FLIGHT,Flight search demand,AWS,ap-southeast-1,cross_region_same_cloud,Cross-region replication,1,2.4414,56.15,7.32,5.6,4.68,73.75,73.75,308.84,900,826.25,0.9181,60
+1,C016,Relecloud,P-POS,Point-of-sale transactions,GCP,us-central1,cross_cloud,Cross-cloud replication,1,5.8594,134.77,42.19,2.01,45.41,224.37,224.37,704.3,1500,1275.63,0.8504,140
+1,C017,Fourth Coffee,P-POS,Point-of-sale transactions,AWS,eu-west-1,same_region,Same-region share (zero copy),2,5.8594,0.0,0.0,0.0,0.0,0.0,0.0,704.3,1200,1200.0,1.0,90
+1,C018,Graphic Design Institute,P-HOTEL,Hotel rates & availability,Azure,westeurope,cross_cloud,Cross-cloud replication,1,0.7812,17.97,21.09,108.7,6.05,153.82,153.82,109.38,400,246.18,0.6154,20

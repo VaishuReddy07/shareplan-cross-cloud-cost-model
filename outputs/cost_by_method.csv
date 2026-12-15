@@ -1,0 +1,4 @@
+method,customers,total_cost_usd,total_fee_usd,file_alternative_usd,avg_cost_per_customer_usd,margin_pct
+Same-region share (zero copy),6,0.0,4700,2045.58,0.0,1.0
+Cross-region replication,5,437.74,4100,1540.74,87.55,0.89
+Cross-cloud replication,7,1208.01,7100,2949.34,172.57,0.83

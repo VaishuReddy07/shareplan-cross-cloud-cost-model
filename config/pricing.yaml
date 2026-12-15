@@ -1,0 +1,25 @@
+# SharePlan pricing assumptions (USD). Every number here is an input you should replace with your
+# contract rates; the defaults are list-price style figures for planning only.
+provider:
+  cloud: AWS
+  region: eu-west-1
+
+snowflake:
+  credit_price_usd: 3.00                # Enterprise edition, on-demand; check your contract
+  storage_usd_per_tb_month: 23.00       # capacity storage; on-demand is higher
+  replication_credits_per_tb: 1.00      # calibrate with ACCOUNT_USAGE.REPLICATION_GROUP_USAGE_HISTORY
+  refresh_overhead_credits: 0.05        # fixed compute per replication refresh
+  initial_load_amortisation_months: 12  # spread the first full copy over this many months
+
+transfer_usd_per_tb:                    # what Snowflake bills per TB transferred between regions
+  same_region: 0.00
+  cross_region_same_cloud: 20.00        # cf. AWS inter-region transfer ~ $0.02/GB
+  cross_cloud: 90.00                    # cf. AWS internet egress ~ $0.09/GB for the first 10 TB
+  internet_file_delivery: 90.00         # files pulled from a bucket by an outside party
+
+egress_cost_optimizer_saving: 0.0       # 0-1; set e.g. 0.5 if you use auto-fulfilment with ECO
+
+sources:
+  - "AWS data transfer out to internet: first 10 TB/month at $0.09/GB after 100 GB free (aws.amazon.com/ec2/pricing/on-demand, Dec 2026)"
+  - "Snowflake: auto-fulfilment and replication cost components (docs.snowflake.com/en/collaboration/provider-understand-cost-auto-fulfillment)"
+  - "Snowflake Egress Cost Optimizer (docs.snowflake.com/collaboration/provider-listings-auto-fulfillment-eco)"

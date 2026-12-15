@@ -1,0 +1,19 @@
+customer_id,customer_name,product_id,consumer_cloud,consumer_region,monthly_fee_usd,consumer_query_credits,route
+C001,Northwind Travel,P-HOTEL,AWS,eu-west-1,400,40,same_region
+C002,Contoso Hotels,P-HOTEL,AWS,eu-west-1,400,25,same_region
+C003,Fabrikam Air,P-FLIGHT,AWS,eu-west-1,900,120,same_region
+C004,Tailspin Tours,P-HOTEL,AWS,us-east-1,400,30,cross_region_same_cloud
+C005,Wide World Importers,P-POS,AWS,us-east-1,1500,200,cross_region_same_cloud
+C006,Adventure Works,P-FLIGHT,AWS,us-east-1,900,90,cross_region_same_cloud
+C007,Litware Analytics,P-FLIGHT,Azure,westeurope,900,80,cross_cloud
+C008,Proseware Retail,P-POS,Azure,westeurope,1500,150,cross_cloud
+C009,Woodgrove Bank,P-POS,Azure,eastus2,1500,300,cross_cloud
+C010,Alpine Ski House,P-HOTEL,GCP,europe-west4,400,20,cross_cloud
+C011,Blue Yonder Airlines,P-FLIGHT,GCP,europe-west4,900,110,cross_cloud
+C012,Coho Vineyard,P-HOTEL,AWS,eu-west-1,300,15,same_region
+C013,Margie's Travel,P-HOTEL,AWS,us-east-1,400,35,cross_region_same_cloud
+C014,Trey Research,P-POS,AWS,eu-west-1,1500,180,same_region
+C015,Lucerne Publishing,P-FLIGHT,AWS,ap-southeast-1,900,60,cross_region_same_cloud
+C016,Relecloud,P-POS,GCP,us-central1,1500,140,cross_cloud
+C017,Fourth Coffee,P-POS,AWS,eu-west-1,1200,90,same_region
+C018,Graphic Design Institute,P-HOTEL,Azure,westeurope,400,20,cross_cloud

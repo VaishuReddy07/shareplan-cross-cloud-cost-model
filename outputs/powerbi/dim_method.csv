@@ -1,0 +1,4 @@
+route,method,sort_order
+same_region,Same-region share (zero copy),1
+cross_region_same_cloud,Cross-region replication,2
+cross_cloud,Cross-cloud replication,3

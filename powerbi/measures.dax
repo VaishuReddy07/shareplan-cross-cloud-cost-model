@@ -1,0 +1,38 @@
+// SharePlan measures - paste each into Power BI (Modeling > New measure) on table fact_monthly_cost
+
+Total Cost = SUM ( fact_monthly_cost[cost_per_customer_usd] )
+
+Total Fees = SUM ( fact_monthly_cost[monthly_fee_usd] )
+
+Margin USD = [Total Fees] - [Total Cost]
+
+Margin % = DIVIDE ( [Margin USD], [Total Fees] )
+
+// one row per customer per month, so this is the average monthly cost of one customer
+Avg Monthly Cost per Customer = DIVIDE ( [Total Cost], COUNTROWS ( fact_monthly_cost ) )
+
+Replica Storage = SUM ( fact_monthly_cost[replica_storage_usd] )
+
+Transfer = SUM ( fact_monthly_cost[transfer_usd] )
+
+Replication Compute = SUM ( fact_monthly_cost[replication_compute_usd] )
+
+Initial Load = SUM ( fact_monthly_cost[initial_load_amortised_usd] )
+
+File Delivery Alternative = SUM ( fact_monthly_cost[file_delivery_cost_usd] )
+
+Saving vs File Delivery = [File Delivery Alternative] - [Total Cost]
+
+Customers = DISTINCTCOUNT ( fact_monthly_cost[customer_id] )
+
+Customers on Replicas =
+CALCULATE ( [Customers], dim_method[route] <> "same_region" )
+
+Cost Previous Month =
+VAR CurrentIndex = MAX ( dim_date[month_index] )
+RETURN
+    CALCULATE ( [Total Cost], FILTER ( ALL ( dim_date ), dim_date[month_index] = CurrentIndex - 1 ) )
+
+Cost MoM % = DIVIDE ( [Total Cost] - [Cost Previous Month], [Cost Previous Month] )
+
+Price Floor at 70% Margin = DIVIDE ( [Avg Monthly Cost per Customer], 1 - 0.70 )

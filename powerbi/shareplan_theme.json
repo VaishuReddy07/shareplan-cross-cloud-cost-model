@@ -1,0 +1,7 @@
+{
+  "name": "SharePlan",
+  "dataColors": ["#0F7173", "#3D5A80", "#E07A5F", "#81B29A", "#F2CC8F", "#98A6B3"],
+  "background": "#FFFFFF",
+  "foreground": "#14304A",
+  "tableAccent": "#0F7173"
+}
