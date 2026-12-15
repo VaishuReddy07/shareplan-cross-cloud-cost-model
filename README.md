@@ -1,79 +1,60 @@
-# SharePlan - Cross-Cloud Sharing Cost Model & Delivery Plan Tracker
+# SharePlan
 
-SharePlan answers two questions for a data provider that shares data products with customers on
-different clouds and regions:
+A cost model for sharing data products across clouds and regions, plus the plan I'd use to roll it out.
 
-1. **What does it cost to serve each customer**, depending on whether the data is shared in place
-   (same region), replicated to another region, or replicated to another cloud - and how does that
-   compare with sending files?
-2. **How do we roll out the chosen option** - milestones, dependencies, risks, owners and a
-   weekly follow-up.
+The question behind it: when a data provider has customers on different clouds and in different regions, what does each customer actually cost to serve? A customer in the same region can read the data in place for free. A customer in another region or on another cloud needs a copy, and that copy costs storage, compute and transfer fees. I wanted to put real numbers on that and compare it with simply sending files.
 
-## Results on the sample data (18 customers, 3 products, first month)
+## What I found
 
-| Sharing method | Customers | Avg provider cost / customer / month | Margin |
+Using the sample data (18 fictional customers, 3 data products, first month):
+
+| How the customer gets the data | Customers | Average cost per customer per month | Margin |
 |---|---|---|---|
-| Same-region share (zero copy) | 6 | $0 | 100% |
-| Cross-region replication | 5 | $88 | 89% |
-| Cross-cloud replication | 7 | $173 | 83% |
+| Same region, no copy | 6 | $0 | 100% |
+| Copy in another region, same cloud | 5 | $88 | 89% |
+| Copy on another cloud | 7 | $173 | 83% |
 
-Findings the model surfaces:
-* One replica serves every customer of a product in the same target region, so the **second customer
-  in a region halves the cost** of the first (C004 and C013 share one replica).
-* **Refresh frequency matters more than size for small products**: the hotel product refreshed
-  720 times a month costs more to replicate to a lone cross-cloud customer ($154) than to deliver
-  as files ($109). Offering hourly refresh as a paid option fixes this (risk R-02).
-* For large products (POS, 6 TB), replication is 3-5x cheaper than file delivery.
+A few things I didn't expect:
 
-## Outputs (`outputs/`)
+- One copy can serve every customer of the same product in the same region, so the second customer there halves the cost for both. Customers C004 and C013 share one copy, for example.
+- For small datasets, how often you refresh matters more than size. The hotel product refreshes 720 times a month, and replicating it for a single customer on another cloud costs about $154, while sending files would cost about $109. Charging extra for hourly refresh would fix that.
+- For big datasets it's the opposite. The 6 TB point-of-sale product is 3 to 5 times cheaper to replicate than to send as files.
 
-| File | What it is |
-|---|---|
-| `SharePlan_Cost_Model_and_Plan.xlsx` | Live model (formulas) + Method Summary + Dashboard charts + Delivery Plan (dates calculate from dependencies) + RAID + Jira-style Backlog + Weekly Follow-up template |
-| `cost_per_customer.csv`, `cost_by_method.csv` | Month-1 results |
-| `powerbi/*.csv` | Star schema (fact + 4 dimensions, 12 months) for the Power BI dashboard |
-
-## Project layout
+## What's in the repo
 
 ```
-config/pricing.yaml     all prices and rates (one place to change them)
-data/                   products.csv, customers.csv (sample, fictional companies)
-src/shareplan/          cost_model.py, workbook.py, plan.py, powerbi.py, cli.py
-sql/                    01_cost_attribution.sql - actual costs from Snowflake ACCOUNT_USAGE
-powerbi/                measures.dax, theme, step-by-step dashboard build guide
-tests/                  model maths, plan integrity, star schema, Excel-vs-Python check
+config/pricing.yaml   every price and rate, in one place
+data/                 products.csv and customers.csv (sample data, made-up companies)
+src/shareplan/        the cost model, the Excel builder, the plan data, the Power BI export, the CLI
+sql/                  a script that pulls real usage and costs from Snowflake
+powerbi/              DAX measures, a colour theme and a guide for building the dashboard
+tests/                checks on the maths, the plan and the exported data, and Excel vs Python
+outputs/              the finished workbook, the CSV results and the Power BI files
 ```
 
-## Run it
+The main file is `outputs/SharePlan_Cost_Model_and_Plan.xlsx`. It has the cost model, a summary by sharing method, a dashboard with charts, the delivery plan (dates move automatically when a task changes), a risk log, a Jira-style backlog and a weekly follow-up sheet.
+
+## Running it
 
 ```bash
 make install   # pip install -e ".[dev]"
-make test      # 13 tests (Excel check needs LibreOffice; skipped without it)
+make test      # the Excel check needs LibreOffice and is skipped without it
 make build     # writes everything to outputs/
 ```
 
-## How the cost is calculated
+## How the cost is worked out
 
-For a customer whose cloud and region differ from the provider's (`config/pricing.yaml`):
+For a customer outside the provider's region, the monthly cost of their copy is:
 
-```
-replica cost / month = size_TB x storage price
-                     + size_TB x monthly change x transfer price (cross-region or cross-cloud)
-                     + (size_TB x monthly change x credits per TB + refreshes x overhead credits) x credit price
-                     + (first full copy transfer + compute) / amortisation months
-cost per customer    = replica cost / customers of the same product in the same cloud and region
-```
+- storage of the copy (size in TB x storage price)
+- transfer of what changed that month (changed TB x transfer price for another region or another cloud)
+- replication compute (changed TB x credits per TB, plus a small fixed amount per refresh, x credit price)
+- the first full copy, spread over 12 months
 
-Customers in the provider's own region read the data in place: no copy, no transfer.
-File delivery alternative = (one full snapshot + the month's changes) x internet egress + extract storage.
+That total is divided by the number of customers who share the copy. The file alternative is one full snapshot plus the month's changes sent over the internet, plus storage for the extract.
 
-All prices are planning assumptions (sources listed in `pricing.yaml`). After the pilot, run
-`sql/01_cost_attribution.sql` to measure real replication credits, bytes transferred and storage,
-then update the rates.
+All prices are planning assumptions, and the sources are listed in `pricing.yaml`. Once a pilot is running, `sql/01_cost_attribution.sql` pulls the real replication credits, transfer volumes and storage from Snowflake, so you can replace the guesses with actual numbers.
 
 ## Power BI
 
-See `powerbi/README.md`: load the five CSVs, create the relationships, paste `measures.dax`, apply
-the theme and build the page described there (about 15 minutes). A `.pbix` file is not included
-because it can only be created in Power BI Desktop. The Excel Dashboard sheet gives the same
-headline view without Power BI.
+`make build` writes five CSV files to `outputs/powerbi/`: one fact table and four dimension tables covering 12 months. `powerbi/README.md` explains how to load them, link them, add the measures and lay out the page, which takes about 15 minutes. I haven't included a .pbix file because those can only be made in Power BI Desktop. If you don't have Power BI, the Dashboard sheet in the Excel file shows the same headline numbers.
